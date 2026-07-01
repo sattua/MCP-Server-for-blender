@@ -213,6 +213,48 @@ def create_summit_servo_mk0_v2(clear_existing: bool = True) -> str:
 
 
 @mcp.tool()
+def create_summit_kold_deposit_v1(clear_existing: bool = True) -> str:
+    """Build Kold deposit V1 — low gold motes scattered on the ground."""
+    return _run("create_summit_kold_deposit_v1", clear_existing=clear_existing)
+
+
+@mcp.tool()
+def create_summit_gentes_cyborg_v1(clear_existing: bool = True) -> str:
+    """Build Gentes Cyborg V1 — heavy infantry with minigun (idle/walk/attack)."""
+    return _run("create_summit_gentes_cyborg_v1", clear_existing=clear_existing)
+
+
+@mcp.tool()
+def create_summit_gather_drone_v1(clear_existing: bool = True) -> str:
+    """Build Robot Gather Drone V1 — square hover harvester with suction (idle/harvest)."""
+    return _run("create_summit_gather_drone_v1", clear_existing=clear_existing)
+
+
+@mcp.tool()
+def create_summit_scavenger_v1(clear_existing: bool = True) -> str:
+    """Build Gentes Scavenger V1 — pickup harvester with front loader bucket (idle/harvest)."""
+    return _run("create_summit_scavenger_v1", clear_existing=clear_existing)
+
+
+@mcp.tool()
+def create_summit_zenox_ze_v1(clear_existing: bool = True) -> str:
+    """Build Zenox Ze V1 — sperm-like harvester with many tails (idle/walk/harvest)."""
+    return _run("create_summit_zenox_ze_v1", clear_existing=clear_existing)
+
+
+@mcp.tool()
+def create_summit_operations_center_v1(clear_existing: bool = True) -> str:
+    """Build Human Operations Center V1 — NORAD-style HQ with roof whirlybirds (idle)."""
+    return _run("create_summit_operations_center_v1", clear_existing=clear_existing)
+
+
+@mcp.tool()
+def create_summit_jaguar_afv_v1(clear_existing: bool = True) -> str:
+    """Build Human Jaguar AFV V1 — tracked turret tank with cannon + coax trace pivots (idle/walk)."""
+    return _run("create_summit_jaguar_afv_v1", clear_existing=clear_existing)
+
+
+@mcp.tool()
 def validate_rts_asset(
     root_name: str,
     asset_kind: str = "vehicle",

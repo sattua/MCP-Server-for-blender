@@ -19,6 +19,7 @@ class BucketSpec:
     height: float = 0.42
     lip_height: float = 0.28
     location: Vector = Vector((0.0, 0.0, 0.0))
+    material: str = M_BODY
 
 
 def create_bucket(spec: BucketSpec, parent: bpy.types.Object) -> PartResult:
@@ -30,6 +31,6 @@ def create_bucket(spec: BucketSpec, parent: bpy.types.Object) -> PartResult:
         spec.lip_height,
         spec.location,
     )
-    assign_material(scoop, M_BODY)
+    assign_material(scoop, spec.material)
     parent_keep_transform(scoop, parent)
     return PartResult(root=scoop, meshes=[scoop])

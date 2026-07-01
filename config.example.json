@@ -6,6 +6,9 @@
   "export_targets": {
     "summit_human_units": "/home/juan/source/summit/Assets/Units/Human",
     "summit_robot_units": "/home/juan/source/summit/Assets/Units/Robot",
+    "summit_gentes_units": "/home/juan/source/summit/Assets/Units/Gentes",
+    "summit_zenox_units": "/home/juan/source/summit/Assets/Units/Zenox",
+    "summit_human_buildings": "/home/juan/source/summit/Assets/Buildings/Human",
     "summit_props": "/home/juan/source/summit/Assets/Props"
   },
   "summit_conventions": {
@@ -15,11 +18,20 @@
     "vehicle_animation_names": ["idle", "harvest"],
     "infantry_tri_budget": 1800,
     "vehicle_tri_budget": 2500,
+    "building_tri_budget": 3500,
+    "building_footprint_m": 3.0,
+    "building_max_height_m": 3.5,
+    "building_animation_names": ["idle"],
+    "prop_tri_budget": 800,
+    "prop_max_height_m": 0.45,
+    "prop_footprint_m": 2.8,
     "vehicle_min_length_m": 3.5,
     "vehicle_max_length_m": 6.0,
     "material_body": "M_Body",
     "material_team_trim": "M_TeamTrim",
     "material_team_led": "M_TeamLED",
+    "material_kold_gold": "M_KoldGold",
+    "material_rock": "M_Rock",
     "ground_pivot_tolerance_m": 0.05
   }
 }

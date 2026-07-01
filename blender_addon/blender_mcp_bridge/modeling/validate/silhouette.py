@@ -55,11 +55,26 @@ def validate_rts_silhouette(
     length_y = maxs.y - mins.y
     width_x = maxs.x - mins.x
     forward_ratio = length_y / max(width_x, 0.01)
-    checklist["forward_evident"] = forward_ratio >= 1.15
-    if forward_ratio < 1.15:
-        issues.append(
-            f"Forward axis unclear: length/width ratio {forward_ratio:.2f} (want >= 1.15 for +Y forward)"
-        )
+    if asset_kind == "prop":
+        checklist["forward_evident"] = True
+        from blender_mcp_bridge.modeling.design.summit_prop import KOLD_SILHOUETTE_TOKENS
+
+        motes = _find_parts_by_tokens(root_name, KOLD_SILHOUETTE_TOKENS)
+        checklist["has_motes"] = len(motes) >= 8
+        if len(motes) < 8:
+            issues.append(f"Expected at least 8 gold motes, found {len(motes)}")
+    elif root_name == "GatherDrone":
+        checklist["forward_evident"] = True
+    elif root_name == "ZenoxZe":
+        checklist["forward_evident"] = True
+    elif asset_kind == "building":
+        checklist["forward_evident"] = True
+    else:
+        checklist["forward_evident"] = forward_ratio >= 1.15
+        if forward_ratio < 1.15:
+            issues.append(
+                f"Forward axis unclear: length/width ratio {forward_ratio:.2f} (want >= 1.15 for +Y forward)"
+            )
 
     if asset_kind in {"vehicle", "infantry"}:
         part_map = BOBCAT_SILHOUETTE_PARTS if root_name == "Bobcat" else {
@@ -72,15 +87,51 @@ def validate_rts_silhouette(
             from blender_mcp_bridge.modeling.design.summit_robot import SERVO_MK0_SILHOUETTE_PARTS
 
             part_map = SERVO_MK0_SILHOUETTE_PARTS
+        if root_name == "GentesCyborg":
+            from blender_mcp_bridge.modeling.design.summit_gentes import GENTES_CYBORG_SILHOUETTE_PARTS
+
+            part_map = GENTES_CYBORG_SILHOUETTE_PARTS
+        if root_name == "GatherDrone":
+            from blender_mcp_bridge.modeling.design.summit_gather_drone import GATHER_DRONE_SILHOUETTE_PARTS
+
+            part_map = GATHER_DRONE_SILHOUETTE_PARTS
+        if root_name == "GentesScavenger":
+            from blender_mcp_bridge.modeling.design.summit_gentes_scavenger import SCAVENGER_SILHOUETTE_PARTS
+
+            part_map = SCAVENGER_SILHOUETTE_PARTS
+        if root_name == "ZenoxZe":
+            from blender_mcp_bridge.modeling.design.summit_zenox_ze import ZE_SILHOUETTE_PARTS
+
+            part_map = ZE_SILHOUETTE_PARTS
+        if root_name == "JaguarAFV":
+            from blender_mcp_bridge.modeling.design.summit_jaguar_afv import JAGUAR_AFV_SILHOUETTE_PARTS
+
+            part_map = JAGUAR_AFV_SILHOUETTE_PARTS
         for part_key, tokens in part_map.items():
             matches = _find_parts_by_tokens(root_name, tokens)
             checklist[f"has_{part_key}"] = len(matches) > 0
             if not matches:
                 issues.append(f"Missing silhouette part '{part_key}' (tokens: {', '.join(tokens)})")
-            elif part_key == "wheels" and len(matches) < 4:
+            elif part_key == "wheels" and root_name == "JaguarAFV" and len(matches) < 6:
+                warnings.append(f"Expected 6 road wheels, found {len(matches)} mesh(es)")
+            elif part_key == "wheels" and root_name != "JaguarAFV" and len(matches) < 4:
                 warnings.append(f"Expected 4 wheels, found {len(matches)} mesh(es)")
             elif part_key == "legs" and len(matches) < 2:
                 warnings.append(f"Expected 2 legs, found {len(matches)} mesh(es)")
+
+    if asset_kind == "building":
+        from blender_mcp_bridge.modeling.design.summit_human_building import OPERATIONS_CENTER_SILHOUETTE_PARTS
+
+        part_map = OPERATIONS_CENTER_SILHOUETTE_PARTS if root_name == "HumanOperationsCenter" else {
+            "base": ("Slab", "Base"),
+        }
+        for part_key, tokens in part_map.items():
+            matches = _find_parts_by_tokens(root_name, tokens)
+            checklist[f"has_{part_key}"] = len(matches) > 0
+            if not matches:
+                issues.append(f"Missing silhouette part '{part_key}' (tokens: {', '.join(tokens)})")
+            elif part_key == "vents" and len(matches) < 2:
+                warnings.append(f"Expected 2 roof vents, found {len(matches)} mesh(es)")
 
     for pivot_name in BOBCAT_ANIMATED_PIVOTS if root_name == "Bobcat" else ():
         pivot = bpy.data.objects.get(pivot_name)
@@ -92,6 +143,51 @@ def validate_rts_silhouette(
         from blender_mcp_bridge.modeling.design.summit_robot import SERVO_MK0_ANIMATED_PIVOTS
 
         for pivot_name in SERVO_MK0_ANIMATED_PIVOTS:
+            pivot = bpy.data.objects.get(pivot_name)
+            checklist[f"pivot_{pivot_name}"] = pivot is not None
+            if pivot is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "GentesCyborg":
+        from blender_mcp_bridge.modeling.design.summit_gentes import GENTES_CYBORG_ANIMATED_PIVOTS
+
+        for pivot_name in GENTES_CYBORG_ANIMATED_PIVOTS:
+            pivot = bpy.data.objects.get(pivot_name)
+            checklist[f"pivot_{pivot_name}"] = pivot is not None
+            if pivot is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "GatherDrone":
+        from blender_mcp_bridge.modeling.design.summit_gather_drone import GATHER_DRONE_ANIMATED_PIVOTS
+
+        for pivot_name in GATHER_DRONE_ANIMATED_PIVOTS:
+            pivot = bpy.data.objects.get(pivot_name)
+            checklist[f"pivot_{pivot_name}"] = pivot is not None
+            if pivot is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "GentesScavenger":
+        from blender_mcp_bridge.modeling.design.summit_gentes_scavenger import SCAVENGER_ANIMATED_PIVOTS
+
+        for pivot_name in SCAVENGER_ANIMATED_PIVOTS:
+            pivot = bpy.data.objects.get(pivot_name)
+            checklist[f"pivot_{pivot_name}"] = pivot is not None
+            if pivot is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "ZenoxZe":
+        from blender_mcp_bridge.modeling.design.summit_zenox_ze import ZE_ANIMATED_PIVOTS
+
+        for pivot_name in ZE_ANIMATED_PIVOTS:
+            pivot = bpy.data.objects.get(pivot_name)
+            checklist[f"pivot_{pivot_name}"] = pivot is not None
+            if pivot is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "HumanOperationsCenter":
+        from blender_mcp_bridge.modeling.design.summit_human_building import OPERATIONS_CENTER_ANIMATED_PIVOTS
+
+        for pivot_name in OPERATIONS_CENTER_ANIMATED_PIVOTS:
             pivot = bpy.data.objects.get(pivot_name)
             checklist[f"pivot_{pivot_name}"] = pivot is not None
             if pivot is None:

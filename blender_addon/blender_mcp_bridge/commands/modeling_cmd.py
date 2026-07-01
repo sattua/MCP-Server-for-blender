@@ -3,6 +3,15 @@ from __future__ import annotations
 from blender_mcp_bridge.commands.registry import register_command
 from blender_mcp_bridge.modeling.recipes.bobcat import create_summit_bobcat as _create_summit_bobcat
 from blender_mcp_bridge.modeling.recipes.bobcat_v2 import create_summit_bobcat_v2 as _create_summit_bobcat_v2
+from blender_mcp_bridge.modeling.recipes.gather_drone_v1 import create_summit_gather_drone_v1 as _create_summit_gather_drone_v1
+from blender_mcp_bridge.modeling.recipes.scavenger_v1 import create_summit_scavenger_v1 as _create_summit_scavenger_v1
+from blender_mcp_bridge.modeling.recipes.zenox_ze_v1 import create_summit_zenox_ze_v1 as _create_summit_zenox_ze_v1
+from blender_mcp_bridge.modeling.recipes.gentes_cyborg_v1 import create_summit_gentes_cyborg_v1 as _create_summit_gentes_cyborg_v1
+from blender_mcp_bridge.modeling.recipes.kold_deposit_v1 import create_summit_kold_deposit_v1 as _create_summit_kold_deposit_v1
+from blender_mcp_bridge.modeling.recipes.jaguar_afv_v1 import create_summit_jaguar_afv_v1 as _create_summit_jaguar_afv_v1
+from blender_mcp_bridge.modeling.recipes.operations_center_v1 import (
+    create_summit_operations_center_v1 as _create_summit_operations_center_v1,
+)
 from blender_mcp_bridge.modeling.recipes.servo_mk0_v2 import create_summit_servo_mk0_v2 as _create_summit_servo_mk0_v2
 from blender_mcp_bridge.modeling.rts_validate import validate_rts_asset as _validate_rts_asset
 from blender_mcp_bridge.modeling.validate.silhouette import (
@@ -24,6 +33,41 @@ def create_summit_bobcat_v2(clear_existing: bool = True) -> dict:
 @register_command("create_summit_servo_mk0_v2")
 def create_summit_servo_mk0_v2(clear_existing: bool = True) -> dict:
     return _create_summit_servo_mk0_v2(clear_existing=clear_existing)
+
+
+@register_command("create_summit_kold_deposit_v1")
+def create_summit_kold_deposit_v1(clear_existing: bool = True) -> dict:
+    return _create_summit_kold_deposit_v1(clear_existing=clear_existing)
+
+
+@register_command("create_summit_gentes_cyborg_v1")
+def create_summit_gentes_cyborg_v1(clear_existing: bool = True) -> dict:
+    return _create_summit_gentes_cyborg_v1(clear_existing=clear_existing)
+
+
+@register_command("create_summit_gather_drone_v1")
+def create_summit_gather_drone_v1(clear_existing: bool = True) -> dict:
+    return _create_summit_gather_drone_v1(clear_existing=clear_existing)
+
+
+@register_command("create_summit_scavenger_v1")
+def create_summit_scavenger_v1(clear_existing: bool = True) -> dict:
+    return _create_summit_scavenger_v1(clear_existing=clear_existing)
+
+
+@register_command("create_summit_zenox_ze_v1")
+def create_summit_zenox_ze_v1(clear_existing: bool = True) -> dict:
+    return _create_summit_zenox_ze_v1(clear_existing=clear_existing)
+
+
+@register_command("create_summit_operations_center_v1")
+def create_summit_operations_center_v1(clear_existing: bool = True) -> dict:
+    return _create_summit_operations_center_v1(clear_existing=clear_existing)
+
+
+@register_command("create_summit_jaguar_afv_v1")
+def create_summit_jaguar_afv_v1(clear_existing: bool = True) -> dict:
+    return _create_summit_jaguar_afv_v1(clear_existing=clear_existing)
 
 
 @register_command("validate_rts_asset")

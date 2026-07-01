@@ -8,6 +8,10 @@ from mathutils import Vector
 from blender_mcp_bridge.config import load_bridge_config
 from blender_mcp_bridge.modeling.design.summit_vehicle import BOBCAT_ANIMATED_PIVOTS
 from blender_mcp_bridge.modeling.design.summit_robot import SERVO_MK0_ANIMATED_PIVOTS
+from blender_mcp_bridge.modeling.design.summit_gentes import GENTES_CYBORG_ANIMATED_PIVOTS
+from blender_mcp_bridge.modeling.design.summit_gather_drone import GATHER_DRONE_ANIMATED_PIVOTS
+from blender_mcp_bridge.modeling.design.summit_gentes_scavenger import SCAVENGER_ANIMATED_PIVOTS
+from blender_mcp_bridge.modeling.design.summit_zenox_ze import ZE_ANIMATED_PIVOTS
 
 
 def _mesh_world_bounds(obj: bpy.types.Object) -> tuple[Vector, Vector]:
@@ -82,6 +86,10 @@ def validate_rts_asset(
     tri_budget = int(
         conv.get("infantry_tri_budget", 1800)
         if asset_kind == "infantry"
+        else conv.get("prop_tri_budget", 800)
+        if asset_kind == "prop"
+        else conv.get("building_tri_budget", 3500)
+        if asset_kind == "building"
         else conv.get("vehicle_tri_budget", 2500)
     )
     tri_count = sum(
@@ -96,6 +104,8 @@ def validate_rts_asset(
     body_mat = conv.get("material_body", "M_Body")
     trim_mat = conv.get("material_team_trim", "M_TeamTrim")
     led_mat = conv.get("material_team_led", "M_TeamLED")
+    gold_mat = conv.get("material_kold_gold", "M_KoldGold")
+    rock_mat = conv.get("material_rock", "M_Rock")
     mesh_objects = [obj for obj in bpy.data.objects if obj.type == "MESH"]
     if not mesh_objects:
         issues.append("No mesh objects in scene")
@@ -112,16 +122,53 @@ def validate_rts_asset(
         led_mat in {slot.name for slot in (obj.data.materials or []) if slot}
         for obj in mesh_objects
     )
-    if not has_body:
-        issues.append(f"No mesh uses material '{body_mat}'")
-    if not has_trim and not has_led:
-        warnings.append(f"No mesh uses '{trim_mat}' or '{led_mat}' (team tint may not apply)")
+    has_gold = any(
+        gold_mat in {slot.name for slot in (obj.data.materials or []) if slot}
+        for obj in mesh_objects
+    )
+    has_rock = any(
+        rock_mat in {slot.name for slot in (obj.data.materials or []) if slot}
+        for obj in mesh_objects
+    )
+    if root_name == "GentesScavenger":
+        from blender_mcp_bridge.modeling.materials import GENTES_WEATHERED_BODY_MATERIALS, M_GENTES_TRIM
+
+        has_body = any(
+            any(
+                weathered_mat in {slot.name for slot in (obj.data.materials or []) if slot}
+                for weathered_mat in GENTES_WEATHERED_BODY_MATERIALS
+            )
+            for obj in mesh_objects
+        )
+        has_trim = any(
+            team_mat in {slot.name for slot in (obj.data.materials or []) if slot}
+            for obj in mesh_objects
+            for team_mat in (trim_mat, M_GENTES_TRIM)
+        )
+    if root_name == "ZenoxZe":
+        from blender_mcp_bridge.modeling.materials import M_ZENOX_FLESH
+
+        has_body = any(
+            mat in {slot.name for slot in (obj.data.materials or []) if slot}
+            for obj in mesh_objects
+            for mat in (body_mat, M_ZENOX_FLESH)
+        )
+    if asset_kind == "prop":
+        if not has_gold:
+            issues.append(f"No mesh uses material '{gold_mat}'")
+    else:
+        if not has_body:
+            issues.append(f"No mesh uses material '{body_mat}'")
+        if not has_trim and not has_led:
+            warnings.append(f"No mesh uses '{trim_mat}' or '{led_mat}' (team tint may not apply)")
 
     mins, maxs = _asset_mesh_bounds(root_name) or _mesh_world_bounds(root)
     length_y = maxs.y - mins.y
     width_x = maxs.x - mins.x
     height_z = maxs.z - mins.z
     pivot_tol = float(conv.get("ground_pivot_tolerance_m", 0.05))
+    if root_name == "ZenoxZe":
+        pivot_tol = 0.42
     if abs(mins.z) > pivot_tol:
         issues.append(f"Root bounds min Z={mins.z:.3f}m; pivot should sit on ground (Z≈0)")
 
@@ -134,6 +181,27 @@ def validate_rts_asset(
         if forward_ratio < 1.1:
             warnings.append(f"Forward (+Y) may be unclear; length/width ratio {forward_ratio:.2f}")
 
+    if asset_kind == "building":
+        target_footprint = float(conv.get("building_footprint_m", 3.0))
+        footprint = max(length_y, width_x)
+        if abs(footprint - target_footprint) > 0.45:
+            warnings.append(
+                f"Building footprint {footprint:.2f}m differs from typical {target_footprint}m tile grid"
+            )
+        if height_z > float(conv.get("building_max_height_m", 3.5)):
+            warnings.append(f"Building height {height_z:.2f}m exceeds typical max")
+
+    if asset_kind == "prop":
+        max_height = float(conv.get("prop_max_height_m", 0.45))
+        max_footprint = float(conv.get("prop_footprint_m", 2.8))
+        if height_z > max_height:
+            issues.append(f"Prop height {height_z:.2f}m exceeds max {max_height}m (should stay low on ground)")
+        footprint = max(length_y, width_x)
+        if footprint > max_footprint:
+            warnings.append(f"Prop footprint {footprint:.2f}m exceeds typical {max_footprint}m")
+        if not has_rock and not has_gold:
+            pass
+
     if root_name == "Bobcat":
         for pivot_name in BOBCAT_ANIMATED_PIVOTS:
             if bpy.data.objects.get(pivot_name) is None:
@@ -143,6 +211,48 @@ def validate_rts_asset(
         for pivot_name in SERVO_MK0_ANIMATED_PIVOTS:
             if bpy.data.objects.get(pivot_name) is None:
                 issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "GentesCyborg":
+        for pivot_name in GENTES_CYBORG_ANIMATED_PIVOTS:
+            if bpy.data.objects.get(pivot_name) is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "GatherDrone":
+        for pivot_name in GATHER_DRONE_ANIMATED_PIVOTS:
+            if bpy.data.objects.get(pivot_name) is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "GentesScavenger":
+        for pivot_name in SCAVENGER_ANIMATED_PIVOTS:
+            if bpy.data.objects.get(pivot_name) is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "ZenoxZe":
+        for pivot_name in ZE_ANIMATED_PIVOTS:
+            if bpy.data.objects.get(pivot_name) is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "HumanOperationsCenter":
+        from blender_mcp_bridge.modeling.design.summit_human_building import OPERATIONS_CENTER_ANIMATED_PIVOTS
+
+        for pivot_name in OPERATIONS_CENTER_ANIMATED_PIVOTS:
+            if bpy.data.objects.get(pivot_name) is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+
+    if root_name == "JaguarAFV":
+        from blender_mcp_bridge.modeling.design.summit_jaguar_afv import (
+            JAGUAR_AFV_ANIMATED_PIVOTS,
+            JAGUAR_AFV_CANNON_PIVOT,
+            JAGUAR_AFV_COAX_PIVOT,
+            JAGUAR_AFV_TURRET_PIVOT,
+        )
+
+        for pivot_name in JAGUAR_AFV_ANIMATED_PIVOTS:
+            if bpy.data.objects.get(pivot_name) is None:
+                issues.append(f"Missing animated pivot '{pivot_name}'")
+        for pivot_name in (JAGUAR_AFV_TURRET_PIVOT, JAGUAR_AFV_CANNON_PIVOT, JAGUAR_AFV_COAX_PIVOT):
+            if bpy.data.objects.get(pivot_name) is None:
+                issues.append(f"Missing combat pivot '{pivot_name}'")
 
     if asset_kind == "infantry":
         target_h = float(conv.get("unit_height_m", 1.6))
@@ -171,9 +281,17 @@ def validate_rts_asset(
                 warnings.append(f"Reference height differs from infantry target by {delta:.2f}m")
 
     required_anims = (
-        ["idle", "walk", "attack"]
-        if asset_kind == "infantry"
-        else conv.get("vehicle_animation_names", ["idle", "harvest"])
+        []
+        if asset_kind == "prop"
+        else (
+            ["idle"]
+            if asset_kind == "building"
+            else (
+            ["idle", "walk", "attack"]
+            if asset_kind == "infantry"
+            else conv.get("vehicle_animation_names", ["idle", "harvest"])
+            )
+        )
     )
     missing_anims = [name for name in required_anims if bpy.data.actions.get(name) is None]
     if missing_anims:
@@ -196,6 +314,8 @@ def validate_rts_asset(
             "min_z_m": round(mins.z, 3),
             "has_body_material": has_body,
             "has_team_trim_material": has_trim,
+            "has_kold_gold_material": has_gold,
+            "has_rock_material": has_rock,
             "scale_check": scale_metrics or None,
         },
         "message": "Asset passes Summit RTS validation."

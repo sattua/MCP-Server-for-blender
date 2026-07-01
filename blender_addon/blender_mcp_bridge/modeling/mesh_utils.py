@@ -99,6 +99,24 @@ def create_bucket_scoop(
     return _finalize_mesh(name, bm, location)
 
 
+def create_icosphere(
+    name: str,
+    radius: float,
+    location: Vector,
+    subdivisions: int = 1,
+    scale: Vector | None = None,
+) -> bpy.types.Object:
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(
+        bm,
+        subdivisions=max(1, subdivisions),
+        radius=radius,
+    )
+    if scale is not None:
+        bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
+    return _finalize_mesh(name, bm, location)
+
+
 def count_scene_tris() -> int:
     total = 0
     for obj in bpy.data.objects:
