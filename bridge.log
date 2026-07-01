@@ -1,0 +1,54 @@
+00:00.244  blend            | Read blend: "/home/juan/Documents/BlenderSaves/summit/riflemen.blend"
+[BlenderMCPBridge] Listening on http://127.0.0.1:9876
+[BlenderMCPBridge] Ready at http://127.0.0.1:9876 | blend=/home/juan/Documents/BlenderSaves/summit/riflemen.blend
+01:18.364  blend            | Saved session recovery to "/tmp/quit.blend"
+[BlenderMCPBridge] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+[BlenderMCPBridge] 127.0.0.1 - "POST /command HTTP/1.1" 404 -
+[BlenderMCPBridge] 127.0.0.1 - "GET / HTTP/1.1" 404 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /favicon.ico HTTP/1.1" 404 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /heakt HTTP/1.1" 404 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /healt HTTP/1.1" 404 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /healhg HTTP/1.1" 404 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /healh HTTP/1.1" 404 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /healh HTTP/1.1" 404 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+[BlenderMCPBridge] Server stopped
+
+Blender quit
+00:00.224  blend            | Read blend: "/home/juan/Documents/BlenderSaves/summit/riflemen.blend"
+[BlenderMCPBridge] Listening on http://127.0.0.1:9876
+[BlenderMCPBridge] Ready at http://127.0.0.1:9876 | blend=/home/juan/Documents/BlenderSaves/summit/riflemen.blend
+00:28.310  operator         | Saved "riflemen.blend"
+00:28.330  blend            | Saved session recovery to "/tmp/quit.blend"
+[BlenderMCPBridge] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+[BlenderMCPBridge] 127.0.0.1 - "POST /execute HTTP/1.1" 200 -
+[BlenderMCPBridge] 127.0.0.1 - "POST /execute HTTP/1.1" 200 -
+[BlenderMCPBridge] 127.0.0.1 - "POST /execute HTTP/1.1" 200 -
+[BlenderMCPBridge] 127.0.0.1 - "POST /execute HTTP/1.1" 200 -
+[BlenderMCPBridge] Server stopped
+
+Blender quit
+00:00.235  blend            | Read blend: "/home/juan/Documents/BlenderSaves/summit/riflemen.blend"
+[BlenderMCPBridge] Listening on http://127.0.0.1:9876
+[BlenderMCPBridge] Ready at http://127.0.0.1:9876 | blend=/home/juan/Documents/BlenderSaves/summit/riflemen.blend
+00:00.215  blend            | Read blend: "/home/juan/Documents/BlenderSaves/summit/riflemen.blend"
+[BlenderMCPBridge] Listening on http://127.0.0.1:9876
+[BlenderMCPBridge] Ready at http://127.0.0.1:9876 | blend=/home/juan/Documents/BlenderSaves/summit/riflemen.blend
+00:00.236  blend            | Read blend: "/home/juan/Documents/BlenderSaves/summit/riflemen.blend"
+[BlenderMCPBridge] Listening on http://127.0.0.1:9876
+[BlenderMCPBridge] Ready at http://127.0.0.1:9876 | blend=/home/juan/Documents/BlenderSaves/summit/riflemen.blend
+01:53.017  blend            | Saved session recovery to "/tmp/quit.blend"
+[BlenderMCPBridge] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+[BlenderMCPBridge] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+[BlenderMCPBridge] Server stopped
+
+Blender quit
+00:00.228  blend            | Read blend: "/home/juan/Documents/BlenderSaves/summit/riflemenStand.blend"
+[BlenderMCPBridge] Listening on http://127.0.0.1:9876
+[BlenderMCPBridge] Ready at http://127.0.0.1:9876 | blend=/home/juan/Documents/BlenderSaves/summit/riflemenStand.blend
+00:32.373  blend            | Saved session recovery to "/tmp/quit.blend"
+[BlenderMCPBridge] 127.0.0.1 - "GET /health HTTP/1.1" 200 -
+[BlenderMCPBridge] Server stopped
+
+Blender quit

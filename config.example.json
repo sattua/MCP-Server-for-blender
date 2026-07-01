@@ -1,0 +1,25 @@
+{
+  "blender_executable": "/home/juan/blender-5.1.2/blender",
+  "default_blend": "/home/juan/Documents/BlenderSaves/summit/riflemenExport.blend",
+  "bridge_host": "127.0.0.1",
+  "bridge_port": 9876,
+  "export_targets": {
+    "summit_human_units": "/home/juan/source/summit/Assets/Units/Human",
+    "summit_robot_units": "/home/juan/source/summit/Assets/Units/Robot",
+    "summit_props": "/home/juan/source/summit/Assets/Props"
+  },
+  "summit_conventions": {
+    "unit_height_m": 1.6,
+    "forward_axis_blender": "+Y",
+    "animation_names": ["idle", "walk", "attack", "death"],
+    "vehicle_animation_names": ["idle", "harvest"],
+    "infantry_tri_budget": 1800,
+    "vehicle_tri_budget": 2500,
+    "vehicle_min_length_m": 3.5,
+    "vehicle_max_length_m": 6.0,
+    "material_body": "M_Body",
+    "material_team_trim": "M_TeamTrim",
+    "material_team_led": "M_TeamLED",
+    "ground_pivot_tolerance_m": 0.05
+  }
+}

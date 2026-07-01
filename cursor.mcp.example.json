@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "/home/juan/source/blender_mcp_server/.venv/bin/python",
+      "args": ["/home/juan/source/blender_mcp_server/server.py"],
+      "env": {
+        "BLENDER_MCP_CONFIG": "/home/juan/source/blender_mcp_server/config.json"
+      }
+    }
+  }
+}
